@@ -27,6 +27,7 @@ jobs:
           mkdir .site
           cp index.html styles.css script.js .nojekyll .site/
           cp -R assets .site/assets
+          cp -R photobooth .site/photobooth
       - uses: actions/upload-pages-artifact@v4
         with:
           path: .site

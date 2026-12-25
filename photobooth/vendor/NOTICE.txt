@@ -1,0 +1,5 @@
+1. @mediapipe/tasks-vision 0.10.32 (vision_bundle.mjs, wasm/) - Copyright Google LLC, Apache License 2.0. Unmodified.
+2. person-model.bin - selfie_segmentation.tflite from @mediapipe/selfie_segmentation 0.1.1675465747,
+   Copyright Google LLC, Apache License 2.0. MODIFIED: input normalization metadata (mean 0, std 255) and a label were added
+   so that MediaPipe Tasks can load it. The network and its weights are unchanged.
+3. Do Hyeon font - Copyright 2018 The Do Hyeon Project Authors, SIL Open Font License 1.1.

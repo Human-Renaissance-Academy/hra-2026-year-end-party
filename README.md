@@ -40,7 +40,12 @@ make serve
 ├── assets/
 │   ├── castle.svg             # 독창적인 마법학교 성
 │   └── favicon.svg
+├── photobooth/                # 네컷사진 부스 (독립 페이지)
+│   ├── index.html
+│   ├── sw.js                  # 인터넷 없이 촬영하기 위한 캐시
+│   └── vendor/                # 배경 지우기 엔진·모델, 글꼴 (NOTICE.txt)
 ├── tests/
+│   ├── photobooth.spec.js     # 네컷 부스 촬영·저장·공유 검사
 │   ├── static.test.js         # 파일·콘텐츠·범위 검사
 │   ├── css-check.js           # CSS 구문·선언 검사
 │   └── invitation.spec.js     # 실제 브라우저 기능·반응형 검사
@@ -56,6 +61,20 @@ make serve
 ├── Makefile
 └── README.md
 ```
+
+## 네컷사진 부스
+
+주소: https://human-renaissance-academy.github.io/hra-2026-year-end-party/photobooth/
+
+휴대폰·아이패드를 세워 두고 전면 카메라로 여럿이 찍는 부스입니다. 초대장과 분리된 페이지이며 첫 화면에서는 연결하지 않습니다.
+
+- 10초마다 한 장씩 네 장, 1×4 또는 2×2, 프레임 색(남색·흰색·검은색·빨강·녹색), HRA 로고
+- 배경 지우기: MediaPipe로 기기 안에서 처리하며 사진을 서버로 보내지 않습니다.
+- 메일: 공유 창으로 사진을 첨부해 기기의 메일 앱에 넘깁니다. 그 기기에 로그인된 메일 계정으로 발송됩니다.
+- 보관함: 완성 사진이 그 기기의 브라우저에 자동으로 남습니다. 비밀번호가 없으므로 행사가 끝나면 필요한 사진을 저장하고 **모두 지우기**를 누르세요. 브라우저 데이터를 지우면 함께 사라집니다.
+- 인터넷이 되는 곳에서 한 번 열고 1분쯤 두면 이후 촬영과 저장은 인터넷 없이 됩니다. 행사 전 비행기 모드로 확인하세요.
+
+iPhone·iPad는 Safari, Android는 Chrome에서 엽니다. `photobooth/vendor/`의 파일을 바꾸면 `sw.js`의 `NAME` 숫자를 올리세요.
 
 ## 행사 정보 수정
 
@@ -92,7 +111,7 @@ BASE_URL=https://yeongseon.dev/hra-2026-year-end-party/ npm run test:browser
 
 저장소 Settings → Pages → Build and deployment에서 Source를 **GitHub Actions**로 설정합니다. `main`에 push하면 CI가 정적 검사와 브라우저 테스트를 실행합니다. Pages 워크플로도 같은 CI를 선행 실행하며, 통과한 경우에만 공개 파일을 아티팩트로 올리고 `github-pages` 환경에 배포합니다. 별도 빌드는 필요 없습니다.
 
-배포 대상은 `index.html`, `styles.css`, `script.js`, `.nojekyll`, `assets/`뿐입니다. 테스트 코드와 개발 의존성은 웹사이트에 배포하지 않습니다. Actions에서 `Deploy GitHub Pages` 실행 결과와 실제 사이트를 확인하세요. `workflow_dispatch`로 수동 재배포할 수도 있습니다.
+배포 대상은 `index.html`, `styles.css`, `script.js`, `.nojekyll`, `assets/`, `photobooth/`뿐입니다. 테스트 코드와 개발 의존성은 웹사이트에 배포하지 않습니다. Actions에서 `Deploy GitHub Pages` 실행 결과와 실제 사이트를 확인하세요. `workflow_dispatch`로 수동 재배포할 수도 있습니다.
 
 ## HRA 20기 학생 과제와 향후 확장
 
