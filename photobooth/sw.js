@@ -1,5 +1,5 @@
 // 한 번 열어 두면 인터넷 없이도 촬영·저장이 된다 (메일만 인터넷이 필요)
-const NAME = 'fourcut-v2'; // vendor 파일을 바꾸면 숫자를 올린다
+const NAME = 'fourcut-v3'; // vendor 파일을 바꾸면 숫자를 올린다
 const FILES = ['./', 'vendor/vision_bundle.mjs', 'vendor/wasm/vision_wasm_internal.js', 'vendor/wasm/vision_wasm_internal.wasm', 'vendor/person-model.bin', 'vendor/do-hyeon-ko.woff2', 'vendor/do-hyeon-latin.woff2'];
 addEventListener('install', e => e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES)).then(() => skipWaiting())));
 addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('fourcut-') && k !== NAME).map(k => caches.delete(k)))).then(() => clients.claim())));

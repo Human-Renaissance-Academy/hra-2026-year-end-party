@@ -68,6 +68,37 @@ test('시간이 지나면 사진을 채워 완성하고 첫 화면으로 돌아�
   await expect(page.locator('#home')).toBeVisible({ timeout: 30_000 });
 });
 
+test('스티커를 붙이고 옮기면 완성 사진에 그대로 들어간다', async ({ page }) => {
+  test.setTimeout(90_000);
+  await fast(page);
+  await toPick(page);
+  for (const i of [0, 1, 2, 3]) await page.locator('#eight button').nth(i).click();
+  await page.click('#toDeco');
+  await page.getByRole('button', { name: '별 붙이기' }).click();
+  await page.getByRole('button', { name: '하트 붙이기' }).click();
+  await expect(page.locator('.st')).toHaveCount(2);
+  const heart = page.locator('.st').nth(1);
+  const box = await heart.boundingBox();
+  const paper = await page.locator('#stk').boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(paper.x + paper.width / 2, paper.y + paper.height * 0.7, { steps: 5 });
+  await page.mouse.up();
+  await page.getByRole('button', { name: '크게' }).click();
+  await page.locator('.st').first().click();
+  await page.getByRole('button', { name: '지우기', exact: true }).click();
+  await expect(page.locator('.st')).toHaveCount(1);
+  await page.click('#toDone');
+  await expect(page.locator('#done')).toBeVisible({ timeout: 40_000 });
+  const [red, green] = await page.locator('#final').evaluate((img) => {
+    const c = document.createElement('canvas'); c.width = 1; c.height = 1;
+    const x = c.getContext('2d');
+    x.drawImage(img, img.naturalWidth * 0.5, img.naturalHeight * 0.7, 1, 1, 0, 0, 1, 1);
+    return x.getImageData(0, 0, 1, 1).data;
+  });
+  expect(red).toBeGreaterThan(green + 100);
+});
+
 test('배경 지우기 모델을 불러온다', async ({ page }) => {
   await toCamera(page);
   await expect(page.locator('#live')).toBeVisible({ timeout: 30_000 });
