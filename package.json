@@ -4,7 +4,7 @@
   "private": true,
   "description": "Official website and digital invitation for HRA 2026 Year-End Party.",
   "scripts": {
-    "lint": "html-validate index.html && node tests/css-check.js && node --check script.js && node --check tests/invitation.spec.js && node --check tests/static.test.js",
+    "lint": "html-validate index.html && node tests/css-check.js && node --check script.js && node --check tests/invitation.spec.js && node --check tests/static.test.js && node --check photobooth/sw.js && node --check tests/photobooth.spec.js",
     "test:static": "node --test tests/static.test.js",
     "test:browser": "playwright test",
     "test": "npm run lint && npm run test:static && npm run test:browser"
