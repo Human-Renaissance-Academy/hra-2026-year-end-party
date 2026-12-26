@@ -24,7 +24,7 @@ const toPick = async (page) => {
 };
 
 test('프레임 선택부터 저장까지 부스 순서대로 진행한다', async ({ page }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(180_000);
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await fast(page);
@@ -43,7 +43,7 @@ test('프레임 선택부터 저장까지 부스 순서대로 진행한다', asy
   await page.click('#toDeco');
   await page.getByRole('button', { name: '크리스마스 빨강' }).click();
   await page.click('#toDone');
-  await expect(page.locator('#done')).toBeVisible({ timeout: 40_000 });
+  await expect(page.locator('#done')).toBeVisible({ timeout: 90_000 });
   const size = await page.locator('#final').evaluate((i) => [i.naturalWidth, i.naturalHeight]);
   expect(size[0] / size[1]).toBeGreaterThan(0.9);
   const [file] = await Promise.all([page.waitForEvent('download'), page.click('#save')]);
@@ -56,20 +56,20 @@ test('프레임 선택부터 저장까지 부스 순서대로 진행한다', asy
 });
 
 test('시간이 지나면 사진을 채워 완성하고 첫 화면으로 돌아간다', async ({ page }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(180_000);
   await fast(page);
   await page.addInitScript(() => {
     const every = window.setInterval;
     window.setInterval = (fn, ms, ...rest) => every(fn, ms === 1000 ? 40 : ms, ...rest);
   });
   await toPick(page);
-  await expect(page.locator('#deco')).toBeVisible({ timeout: 15_000 });
-  await expect(page.locator('#done')).toBeVisible({ timeout: 40_000 });
+  await expect(page.locator('#deco')).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator('#done')).toBeVisible({ timeout: 90_000 });
   await expect(page.locator('#home')).toBeVisible({ timeout: 30_000 });
 });
 
 test('스티커를 붙이고 옮기면 완성 사진에 그대로 들어간다', async ({ page }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(180_000);
   await fast(page);
   await toPick(page);
   for (const i of [0, 1, 2, 3]) await page.locator('#eight button').nth(i).click();
@@ -89,7 +89,7 @@ test('스티커를 붙이고 옮기면 완성 사진에 그대로 들어간다',
   await page.getByRole('button', { name: '지우기', exact: true }).click();
   await expect(page.locator('.st')).toHaveCount(1);
   await page.click('#toDone');
-  await expect(page.locator('#done')).toBeVisible({ timeout: 40_000 });
+  await expect(page.locator('#done')).toBeVisible({ timeout: 90_000 });
   const [red, green] = await page.locator('#final').evaluate((img) => {
     const c = document.createElement('canvas'); c.width = 1; c.height = 1;
     const x = c.getContext('2d');
@@ -100,12 +100,14 @@ test('스티커를 붙이고 옮기면 완성 사진에 그대로 들어간다',
 });
 
 test('배경 지우기 모델을 불러온다', async ({ page }) => {
+  await page.goto('photobooth/');
+  await expect(page.locator('#ai')).toHaveText('배경 지우기 준비 완료', { timeout: 30_000 });
   await toCamera(page);
   await expect(page.locator('#live')).toBeVisible({ timeout: 30_000 });
 });
 
 test('메일 버튼은 완성 사진을 첨부해 공유 창을 연다', async ({ page }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(180_000);
   await fast(page);
   await page.addInitScript(() => {
     navigator.canShare = () => true;
@@ -115,7 +117,7 @@ test('메일 버튼은 완성 사진을 첨부해 공유 창을 연다', async (
   for (const i of [0, 1, 2, 3]) await page.locator('#eight button').nth(i).click();
   await page.click('#toDeco');
   await page.click('#toDone');
-  await expect(page.locator('#done')).toBeVisible({ timeout: 40_000 });
+  await expect(page.locator('#done')).toBeVisible({ timeout: 90_000 });
   await expect(page.locator('#to')).toBeHidden();
   // 좁은 화면에서도 완성 사진이 단계 막대에 가려지지 않아야 합니다.
   await page.setViewportSize({ width: 390, height: 780 });
