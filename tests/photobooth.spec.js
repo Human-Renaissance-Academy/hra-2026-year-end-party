@@ -6,7 +6,7 @@ test.use({
   launchOptions: { args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] },
 });
 
-// 1초 대기만 빠르게 돌려 10초 간격 여덟 컷을 짧게 검사합니다.
+// 1초 대기만 빠르게 돌려 5초 간격 여섯 컷을 짧게 검사합니다.
 const fast = (page) => page.addInitScript(() => {
   const wait = window.setTimeout;
   window.setTimeout = (fn, ms, ...rest) => wait(fn, ms >= 900 ? ms / 20 : ms, ...rest);
@@ -20,7 +20,7 @@ const toCamera = async (page) => {
 const toPick = async (page) => {
   await toCamera(page);
   await page.click('#go');
-  await expect(page.locator('#eight button')).toHaveCount(8, { timeout: 40_000 });
+  await expect(page.locator('#eight button')).toHaveCount(6, { timeout: 40_000 });
 };
 
 test('프레임 선택부터 저장까지 부스 순서대로 진행한다', async ({ page }) => {
@@ -33,13 +33,13 @@ test('프레임 선택부터 저장까지 부스 순서대로 진행한다', asy
   await page.getByRole('button', { name: '2×2' }).click();
   await page.click('#toShoot');
   await page.click('#go');
-  await expect(page.locator('#eight button')).toHaveCount(8, { timeout: 40_000 });
+  await expect(page.locator('#eight button')).toHaveCount(6, { timeout: 40_000 });
   await expect(page.locator('#toDeco')).toBeDisabled();
-  for (const i of [6, 0, 3, 5]) await page.locator('#eight button').nth(i).click();
+  for (const i of [4, 0, 3, 5]) await page.locator('#eight button').nth(i).click();
   await page.locator('#eight button').nth(1).click();
   await expect(page.locator('#picked')).toContainText('이미 네 장');
   await expect(page.locator('#eight [aria-pressed=true]')).toHaveCount(4);
-  await expect(page.locator('#eight button').nth(6)).toHaveText('1');
+  await expect(page.locator('#eight button').nth(4)).toHaveText('1');
   await page.click('#toDeco');
   await page.getByRole('button', { name: '크리스마스 빨강' }).click();
   await page.click('#toDone');
